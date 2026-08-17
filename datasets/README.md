@@ -1,16 +1,31 @@
-# Dataset Preparation
+# Dataset format
 
-This repository does not redistribute SHREC'17 or DHG-14/28.
+Because the manuscript does not provide redistributable raw files or the exact original loader, the reference implementation uses a simple NPZ interface.
 
-Expected layout:
+Create one file per split:
+
 ```text
 data/
-├── SHREC17/
-│   ├── train/
-│   └── test/
-└── DHG/
-    ├── train/
-    └── test/
+  shrec17/
+    train.npz
+    val.npz
+    test.npz
+  dhg/
+    train.npz
+    val.npz
+    test.npz
 ```
 
-Document the exact preprocessing used in the paper before release, including normalization, skeleton standardization, 64-frame sampling, and joint/bone/motion stream construction.
+Each NPZ must contain:
+
+- `data`: samples shaped `[C,T,V]`, where `V=22`
+- `labels`: integer class labels
+
+The loader performs:
+
+1. uniform sampling to 64 frames;
+2. centering on joint 1 (internal index 0);
+3. scale normalization;
+4. optional conversion to joint, joint-motion, bone, or bone-motion streams.
+
+The manuscript states normalization and skeleton sequence standardization, but it does not give the exact original formula. Replace `center_skeleton` / `scale_skeleton` with the exact preprocessing used by the authors if available.
