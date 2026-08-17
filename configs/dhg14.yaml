@@ -1,0 +1,20 @@
+dataset: dhg
+num_classes: 14
+num_joints: 22
+num_frames: 64
+batch_size: 64
+epochs: 80
+optimizer:
+  name: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0004
+scheduler:
+  milestones: [20, 40, 60]
+  gamma: 0.1
+warmup_epochs: 5
+model:
+  name: stjm_net
+  topology_order: 2
+  tcn_kernel_size: 5
+  stjm_window_size: 7

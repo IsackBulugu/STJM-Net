@@ -1,0 +1,5 @@
+dataset,task,accuracy_percent
+SHREC17,14 gestures,98.60
+SHREC17,28 gestures,98.09
+DHG-14/28,14 gestures,95.20
+DHG-14/28,28 gestures,95.12
